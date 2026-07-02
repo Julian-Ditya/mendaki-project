@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Custom theme - pengganti tailwind.config.js */
+@theme {
+  --color-background: hsl(20 14% 6%);
+  --color-foreground: hsl(40 20% 96%);
+  --color-primary: hsl(38 92% 55%);
+  --color-primary-foreground: hsl(20 14% 6%);
+  --color-muted: hsl(20 10% 15%);
+  --color-muted-foreground: hsl(40 10% 65%);
+  --color-accent: hsl(20 10% 15%);
+  --color-accent-foreground: hsl(40 20% 96%);
+  --color-border: hsl(20 10% 18%);
+  
+  --radius-lg: 0.75rem;
+  --radius-md: calc(0.75rem - 2px);
+  --radius-sm: calc(0.75rem - 4px);
+  
+  /* Animations */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-sheet-in: sheet-in 0.3s ease-out;
+  --animate-sheet-out: sheet-out 0.3s ease-in;
+  --animate-overlay-show: overlay-show 0.2s ease-out;
+  --animate-overlay-hide: overlay-hide 0.15s ease-in;
+  
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+  
+  @keyframes sheet-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  
+  @keyframes sheet-out {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+  }
+  
+  @keyframes overlay-show {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes overlay-hide {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+}
+
+/* Base styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Custom utilities */
+@utility text-gradient {
+  background: linear-gradient(to right, #fcd34d, #fb923c, #fb7185);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility glow {
+  box-shadow: 0 0 60px -10px rgba(251, 191, 36, 0.4);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #fbbf24;
+  border-radius: 4px;
+}
